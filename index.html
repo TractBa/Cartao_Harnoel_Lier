@@ -1,760 +1,870 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Harnoel Lier - Cartão Digital</title>
-  
-  <!-- Meta Tags Open Graph (OG) para Preview em Redes Sociais/WhatsApp -->
-  <meta property="og:title" content="Harnoel Lier | Sócio - TRACT Contabilidade" />
-  <meta property="og:description" content="Especialista em Transição da Reforma Tributária, Contabilidade e Planejamento Societário." />
-  <meta property="og:image" content="foto.png" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:url" content="https://www.tract.com.br" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<link rel="icon" href="data:," />
+<title>Harnoel Lier — Cartão Digital | TRACT Contabilidade</title>
+<meta name="description" content="Cartão digital de Harnoel Lier, sócio da TRACT Contabilidade. Transição da Reforma Tributária, Contabilidade, IRPF, Societário, Holdings &amp; Ativos." />
 
-  <!-- Preload de Imagens Essenciais para Performance -->
-  <link rel="preload" as="image" href="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=80" />
-  <link rel="preload" as="image" href="foto.png" />
+<!-- Open Graph (preview no WhatsApp/redes) — trocar por URL absoluta ao publicar no endereço definitivo -->
+<meta property="og:title" content="Harnoel Lier | Sócio - TRACT Contabilidade" />
+<meta property="og:description" content="Especialista em Transição da Reforma Tributária, Contabilidade e Planejamento Societário." />
+<meta property="og:image" content="https://tractba.github.io/Cartao_Harnoel_Lier/preview.jpg" />
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://tractba.github.io/Cartao_Harnoel_Lier/preview.jpg">
+<meta property="og:type" content="profile" />
+<meta property="og:url" content="https://tractba.github.io/Cartao_Harnoel_Lier/" />
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              navy: '#010c15',
-              cobalt: '#3671C6',
-              silver: '#F1F5F9',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            serif: ['Playfair Display', 'serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root{
+    --navy:#051320;
+    --navy-deep:#010c15;
+    --cobalt:#3671C6;
+    --cobalt-dark:#1D4ED8;
+    --silver:#F1F5F9;
+    --silver-accent:#b9cbdd;
+    --green:#25D366;
+    --radius:2rem;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{color-scheme:dark}
+  body{
+    min-height:100svh;
+    font-family:'Inter',system-ui,sans-serif;
+    color:#fff;
+    background:var(--navy);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:28px 14px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    overflow-x:hidden;
+    position:relative;
+  }
 
-  <!-- Google Fonts & Custom Styles -->
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+  /* ---------- Fundo em vídeo (gráficos → leão → prédios, crossfade em loop) ---------- */
+  .bg{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--navy-deep);pointer-events:none}
+  .bg img.poster,.bg video{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  }
+  .bg img.poster{object-position:42% center}
+  .bg img.poster,.bg video{filter:brightness(1.03) contrast(1.04)}
+  #bg-a{object-position:42% center}
+  /* No celular (retrato) o cover corta as laterais: enquadra a juba/cabeça do leão */
+  #bg-b{object-position:70% center}
+  /* Prédios: fachadas atrás do cartão (não o céu) — ~38% na vertical */
+  #bg-c{object-position:44% 38%}
+  .bg video{opacity:0;transition:opacity 1.6s ease}
+  .bg video.on{opacity:1}
+  /* Véu escuro leve: os vídeos já são escuros, então o véu é discreto */
+  .bg .veil{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(120% 90% at 50% 42%, rgba(2,10,20,0) 0%, rgba(2,10,20,.16) 80%, rgba(1,8,16,.36) 100%),
+      linear-gradient(180deg, rgba(2,10,20,.16) 0%, rgba(2,10,20,.03) 38%, rgba(2,10,20,.05) 68%, rgba(1,8,16,.26) 100%);
+  }
 
-    /* Custom luxury frosted-glass card style */
-    .glass-card {
-      background: linear-gradient(135deg, rgba(10, 37, 64, 0.25) 0%, rgba(5, 19, 32, 0.45) 100%);
-      backdrop-filter: blur(24px) saturate(140%);
-      -webkit-backdrop-filter: blur(24px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 
-        0 40px 100px -20px rgba(0, 0, 0, 0.85),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.15),
-        inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
-    }
+  .wrap{width:100%;max-width:420px;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
 
-    .glass-btn {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.05) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+  /* ---------- Botões flutuantes ---------- */
+  .topbar{width:100%;display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px;padding:0 2px}
+  .float-btn{
+    width:44px;height:44px;border-radius:999px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    color:rgba(241,245,249,.92);
+    background:linear-gradient(135deg,rgba(16,34,54,.48),rgba(5,19,32,.58));
+    border:1px solid rgba(255,255,255,.17);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 10px 26px -10px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.15);
+    transition:background .25s,border-color .25s,color .25s;
+    text-decoration:none;
+  }
+  .float-btn:hover{background:rgba(54,113,198,.38);border-color:rgba(54,113,198,.6);color:#fff}
+  .float-btn:active{transform:scale(.96)}
+  .float-btn svg{width:19px;height:19px}
 
-    .glass-btn:hover {
-      background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(59, 130, 246, 0.05) 100%);
-      border-color: rgba(54, 113, 198, 0.35);
-      box-shadow: 
-        0 12px 30px -10px rgba(54, 113, 198, 0.25),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-      transform: translateY(-2px);
-    }
+  /* ---------- Painel QR ---------- */
+  .qr-panel{
+    width:100%;margin-bottom:14px;padding:24px 22px;text-align:center;
+    background:rgba(1,12,21,.9);border:1px solid rgba(54,113,198,.38);border-radius:1.25rem;
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    box-shadow:0 30px 60px -20px rgba(0,0,0,.85);
+  }
+  .qr-panel h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;margin-bottom:6px}
+  .qr-panel p{color:rgba(241,245,249,.74);font-size:12px;line-height:1.55;padding:0 8px;margin-bottom:16px}
+  .qr-frame{display:inline-block;background:#fff;padding:12px;border-radius:14px;margin-bottom:16px;box-shadow:0 14px 34px -12px rgba(0,0,0,.7)}
+  .qr-frame img{width:176px;height:176px;display:block}
+  .qr-actions{display:flex;gap:10px}
+  .hidden{display:none !important}
 
-    .primary-btn {
-      background: linear-gradient(135deg, #3671C6 0%, #1D4ED8 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 
-        0 10px 25px -5px rgba(54, 113, 198, 0.4),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
+  /* ---------- Cartão de vidro azul translúcido ---------- */
+  .glass-card{
+    width:100%;border-radius:var(--radius);
+    padding:30px 26px 26px;
+    display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden;
+    /* Vidro diferenciado do fundo em movimento: só um tiquinho mais de tint azul,
+       brilho diagonal de superfície e desfoque levemente maior — o vídeo continua
+       visível atrás, mas atravessa o cartão mais macio do que fora dele */
+    background:
+      linear-gradient(115deg, rgba(255,255,255,.075) 0%, rgba(255,255,255,0) 30%, rgba(255,255,255,0) 72%, rgba(54,113,198,.07) 100%),
+      linear-gradient(160deg, rgba(14,36,60,.27) 0%, rgba(8,24,44,.35) 55%, rgba(5,17,32,.45) 100%);
+    backdrop-filter:blur(5px) saturate(130%);
+    -webkit-backdrop-filter:blur(5px) saturate(130%);
+    /* Aresta de vidro de verdade: filete luminoso prata-azulado em todo o contorno */
+    border:1px solid rgba(190,214,240,.42);
+    box-shadow:
+      /* fio escuro logo fora da aresta: separa o cartão também sobre trechos claros do vídeo */
+      0 0 0 1px rgba(2,10,20,.45),
+      /* halo discreto e sombra mais presente: o cartão flutua sobre o fundo */
+      0 0 28px -4px rgba(125,179,242,.22),
+      0 26px 60px -14px rgba(0,0,0,.78),
+      0 52px 110px -24px rgba(0,0,0,.88),
+      /* luz interna nas bordas, mais forte no topo como vidro polido */
+      inset 0 1px 0 rgba(255,255,255,.34),
+      inset 1px 0 0 rgba(255,255,255,.13),
+      inset -1px 0 0 rgba(255,255,255,.13),
+      inset 0 -1px 0 rgba(185,203,221,.16);
+  }
+  .glass-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:1px;pointer-events:none;z-index:1;
+    background:linear-gradient(90deg,transparent,rgba(214,230,245,.85),rgba(125,179,242,.7),transparent);
+  }
 
-    .primary-btn:hover {
-      background: linear-gradient(135deg, #4d86db 0%, #2563EB 100%);
-      transform: translateY(-2px);
-    }
+  /* ---------- Cabeçalho / perfil ---------- */
+  .profile{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;margin-bottom:24px}
+  .avatar-wrap{position:relative;margin-bottom:16px}
+  .avatar{
+    width:116px;height:116px;border-radius:999px;position:relative;
+    display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(120% 120% at 32% 26%, #33506e 0%, #16293f 52%, #0a1a2c 100%);
+    border:2px solid rgba(190,210,230,.72);
+    box-shadow:0 18px 40px -14px rgba(0,0,0,.8), inset 0 0 0 5px rgba(6,20,36,.5), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  /* Foto oficial: retrato em fundo preto, enquadrada no rosto dentro do círculo */
+  .avatar img.photo{width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:999px;display:block}
+  .badge{
+    position:absolute;bottom:2px;right:2px;width:32px;height:32px;border-radius:999px;z-index:2;
+    background:var(--navy);border:2px solid rgba(54,113,198,.6);
+    display:flex;align-items:center;justify-content:center;color:#7db3f2;
+    box-shadow:0 8px 18px -6px rgba(0,0,0,.8);
+  }
+  .badge svg{width:16px;height:16px}
+  h1{
+    font-family:'Playfair Display',serif;font-size:32px;font-weight:700;letter-spacing:.01em;line-height:1.12;
+    text-shadow:0 2px 20px rgba(0,0,0,.6);
+  }
+  .role-row{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:8px;margin:9px 0 14px}
+  .role{color:rgba(241,245,249,.94);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+  .role-sep{color:rgba(255,255,255,.38);font-size:12px}
+  .brand-type{font-size:11px;font-weight:700;letter-spacing:.22em;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+  .brand-type span{font-weight:300;color:rgba(241,245,249,.88)}
+  /* Marca oficial TRACT (prata + A azul) sobre o vidro escuro, sem caixa atrás */
+  .brand-logo{height:18px;width:auto;display:block;filter:drop-shadow(0 2px 8px rgba(0,0,0,.6))}
+  .tagline{
+    color:rgba(241,245,249,.95);font-size:13px;font-weight:300;line-height:1.65;max-width:330px;
+    text-shadow:0 1px 12px rgba(0,0,0,.7);
+  }
+  .tagline strong{font-weight:600;color:#fff}
 
-    .primary-btn:active {
-      transform: scale(0.98);
-    }
+  /* ---------- Abas ---------- */
+  .tabs{
+    width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;
+    background:rgba(3,14,26,.46);border:1px solid rgba(255,255,255,.1);
+    padding:4px;border-radius:14px;margin-bottom:22px;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .tab-btn{
+    min-height:44px;border:1px solid transparent;border-radius:10px;cursor:pointer;
+    background:transparent;color:rgba(241,245,249,.66);
+    font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+    transition:background .25s,color .25s,border-color .25s;
+  }
+  .tab-btn:hover{color:#fff;background:rgba(255,255,255,.06)}
+  .tab-btn.active{
+    color:#fff;background:linear-gradient(135deg,var(--cobalt),var(--cobalt-dark));
+    border-color:rgba(255,255,255,.24);
+    box-shadow:0 8px 20px -8px rgba(54,113,198,.8), inset 0 1px 0 rgba(255,255,255,.28);
+  }
 
-    .line-clamp-1 {
-      display: -webkit-box;
-      -webkit-line-clamp: 1;
-      -webkit-box-orient: vertical;  
-      overflow: hidden;
-    }
+  .panes{width:100%;min-height:300px}
+  .pane{display:flex;flex-direction:column;width:100%}
+  .fade-in{animation:fadeIn .25s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-    /* Animações e Validação de Formulário */
-    .fade-in {
-      animation: fadeIn 0.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-    }
+  /* ---------- Botões ---------- */
+  .btn-primary{
+    width:100%;min-height:52px;border-radius:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff;
+    background:linear-gradient(135deg,var(--cobalt) 0%,var(--cobalt-dark) 100%);
+    border:1px solid rgba(255,255,255,.2);
+    box-shadow:0 12px 28px -8px rgba(54,113,198,.7), inset 0 1px 0 rgba(255,255,255,.3);
+    transition:filter .25s,transform .15s;
+  }
+  .btn-primary:hover{filter:brightness(1.13)}
+  .btn-primary:active{transform:scale(.985)}
+  .btn-primary svg{width:17px;height:17px}
+  .btn-primary.saved{background:linear-gradient(135deg,#14532d,#1a3d24);border-color:rgba(37,211,102,.48);color:#4ade80;box-shadow:none}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+  .glass-btn{
+    background:linear-gradient(135deg,rgba(10,30,52,.36),rgba(5,18,34,.46));
+    border:1px solid rgba(255,255,255,.14);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    color:rgba(241,245,249,.92);text-decoration:none;
+    transition:background .25s,border-color .25s,color .25s,transform .15s;
+  }
+  .glass-btn:hover{background:linear-gradient(135deg,rgba(54,113,198,.34),rgba(54,113,198,.16));border-color:rgba(54,113,198,.55);color:#fff}
+  .glass-btn:active{transform:scale(.98)}
 
-    .input-error {
-      border-color: #ef4444 !important;
-      background-color: rgba(239, 68, 68, 0.05) !important;
-    }
+  /* ---------- Grade de contato ---------- */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0 14px}
+  .contact-tile{
+    position:relative;overflow:hidden;border-radius:14px;padding:18px 10px 15px;min-height:96px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;
+  }
+  .contact-tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--accent,#fff);opacity:0;transition:opacity .25s}
+  .contact-tile:hover::after{opacity:1}
+  .contact-tile svg{width:22px;height:22px;color:var(--accent,#fff);margin-bottom:5px}
+  .contact-tile .t-label{font-size:12px;font-weight:600;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .contact-tile .t-sub{font-size:10px;font-weight:400;color:rgba(241,245,249,.72);letter-spacing:.02em;word-break:break-all}
 
-    .shake {
-      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
-    }
+  .btn-wide{
+    width:100%;min-height:52px;border-radius:14px;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;text-align:center;padding:10px 14px;
+  }
+  .btn-wide svg{width:17px;height:17px;color:#7db3f2;flex:none}
 
-    @keyframes shake {
-      10%, 90% { transform: translate3d(-1px, 0, 0); }
-      20%, 80% { transform: translate3d(2px, 0, 0); }
-      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
-      40%, 60% { transform: translate3d(4px, 0, 0); }
-    }
-  </style>
+  /* ---------- Serviços (acordeão) ---------- */
+  .pane-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .pane-head h3{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;display:flex;align-items:baseline;gap:9px;text-shadow:0 1px 10px rgba(0,0,0,.65)}
+  .pane-head h3 .brand-type{font-size:12px}
+  .pane-head h3 .head-sub{font-family:'Inter',sans-serif;font-size:10px;font-weight:300;letter-spacing:.24em;text-transform:uppercase;color:rgba(241,245,249,.84)}
+  .pane-head>svg{width:16px;height:16px;color:var(--silver-accent)}
+
+  .service{
+    border-radius:14px;overflow:hidden;margin-bottom:10px;
+    background:rgba(6,22,40,.34);border:1px solid rgba(255,255,255,.11);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    transition:background .25s,border-color .25s;
+  }
+  .service:hover{border-color:rgba(54,113,198,.45)}
+  .service.open{background:rgba(10,37,64,.52);border-color:rgba(54,113,198,.55);box-shadow:0 14px 30px -16px rgba(0,0,0,.85)}
+  .service-head{
+    width:100%;min-height:60px;padding:13px 14px;cursor:pointer;text-align:left;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    background:transparent;border:none;font-family:inherit;color:#fff;
+  }
+  .service-head .left{display:flex;align-items:center;gap:12px;min-width:0}
+  .service-icon{
+    width:36px;height:36px;flex:none;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(3,14,26,.68);color:#8fbcff;border:1px solid rgba(54,113,198,.4);
+  }
+  .service-icon svg{width:18px;height:18px}
+  .service-head h4{font-size:13.5px;font-weight:600;line-height:1.3;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+  .service-head p{
+    font-size:10.5px;color:rgba(241,245,249,.7);line-height:1.35;margin-top:2px;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .chev{width:18px;height:18px;flex:none;color:rgba(241,245,249,.55);transition:transform .3s,color .3s}
+  .service.open .chev{transform:rotate(180deg);color:#8fbcff}
+  .service-body{padding:2px 16px 16px 62px;border-top:1px solid rgba(255,255,255,.09)}
+  .service-body p{font-size:12px;font-weight:300;line-height:1.65;color:rgba(241,245,249,.95);padding-top:10px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .agendar{
+    margin-top:8px;min-height:38px;padding:8px 2px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:6px;
+    background:none;border:none;font-family:inherit;
+    font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9cc4ff;
+  }
+  .agendar:hover{color:#c9e0ff}
+  .agendar svg{width:13px;height:13px}
+
+  /* ---------- Formulário ---------- */
+  .field{margin-bottom:13px}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+    font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(241,245,249,.86);margin-bottom:6px;text-shadow:0 1px 8px rgba(0,0,0,.65);
+  }
+  label .req{color:#f87171}
+  .error-msg{color:#f87171;font-size:9.5px;letter-spacing:.04em;text-transform:none;font-weight:600}
+  input,select,textarea{
+    width:100%;min-height:44px;border-radius:10px;padding:11px 13px;
+    background:rgba(3,14,26,.74);border:1px solid rgba(255,255,255,.18);
+    color:#fff;font-family:inherit;font-size:13px;
+    transition:border-color .25s,background .25s;
+  }
+  textarea{min-height:0;resize:none;line-height:1.5}
+  input::placeholder,textarea::placeholder{color:rgba(241,245,249,.45)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:rgba(54,113,198,.8);background:rgba(3,14,26,.88)}
+  .select-wrap{position:relative}
+  .select-wrap select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer}
+  .select-wrap svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:rgba(241,245,249,.65);pointer-events:none}
+  select option{background:#071a2e;color:#fff}
+  .input-error{border-color:#ef4444 !important;background:rgba(239,68,68,.12) !important}
+  .shake{animation:shake .4s cubic-bezier(.36,.07,.19,.97) both}
+  @keyframes shake{
+    10%,90%{transform:translate3d(-1px,0,0)}20%,80%{transform:translate3d(2px,0,0)}
+    30%,50%,70%{transform:translate3d(-4px,0,0)}40%,60%{transform:translate3d(4px,0,0)}
+  }
+  .form-success{
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    padding:34px 18px;border-radius:14px;
+    background:rgba(20,61,36,.36);border:1px solid rgba(37,211,102,.42);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  }
+  .form-success svg{width:46px;height:46px;color:var(--green);margin-bottom:12px}
+  .form-success h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:6px}
+  .form-success p{font-size:12px;line-height:1.6;color:rgba(241,245,249,.88)}
+
+  /* ---------- Rodapé ---------- */
+  .card-footer{
+    width:100%;display:flex;flex-direction:column;align-items:center;
+    border-top:1px solid rgba(255,255,255,.13);padding-top:20px;margin-top:24px;
+  }
+  .social-row{display:flex;gap:16px;margin-bottom:18px}
+  .social{
+    width:42px;height:42px;border-radius:999px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(6,22,40,.4);border:1px solid rgba(255,255,255,.16);
+    color:rgba(241,245,249,.9);text-decoration:none;
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+    transition:background .25s,color .25s,transform .15s,border-color .25s;
+  }
+  .social svg{width:18px;height:18px}
+  .social:hover{color:#fff;transform:translateY(-2px)}
+  .social.linkedin:hover{background:#0A66C2;border-color:#0A66C2}
+  .social.instagram:hover{background:#c13584;border-color:#c13584}
+  .social.youtube:hover{background:#c81e1e;border-color:#c81e1e}
+  .footer-brand{display:flex;flex-direction:column;align-items:center;gap:6px;margin-bottom:10px}
+  .footer-brand .footer-logo{width:158px;height:auto;display:block;filter:drop-shadow(0 2px 12px rgba(0,0,0,.6))}
+  .footer-brand .brand-sub{font-size:8.5px;font-weight:300;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;color:rgba(241,245,249,.88)}
+  .copyright{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(241,245,249,.5);text-shadow:0 1px 8px rgba(0,0,0,.65)}
+
+  @media (max-width:480px){
+    body{padding:16px 10px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));justify-content:flex-start}
+    .glass-card{padding:26px 18px 22px;border-radius:1.6rem}
+    h1{font-size:29px}
+    .avatar{width:106px;height:106px}
+    .service-body{padding-left:16px}
+    .field-row{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fade-in,.shake{animation:none}
+    .bg video{transition:none}
+  }
+</style>
 </head>
-<body class="min-h-screen py-10 px-4 flex flex-col items-center justify-center relative overflow-x-hidden select-none bg-[#051320] text-white font-sans">
-  
-  <!-- Background Image Cover -->
-  <img 
-    src="fundo.jpeg" 
-    alt="Background" 
-    class="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none z-0 filter blur-[1px]"
-    referrerPolicy="no-referrer"
-  />
-  
-  <!-- Glowing Orbs -->
-  <div class="absolute top-[-10%] left-[-10%] w-[350px] h-[350px] rounded-full bg-brand-cobalt/25 blur-[120px] pointer-events-none"></div>
-  <div class="absolute bottom-[-10%] right-[-10%] w-[450px] h-[450px] rounded-full bg-[#010c15]/60 blur-[130px] pointer-events-none"></div>
-  <div class="absolute top-[40%] right-[-15%] w-[250px] h-[250px] rounded-full bg-blue-900/30 blur-[90px] pointer-events-none"></div>
-  
-  <!-- Stardust Grid -->
-  <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none z-0"></div>
+<body>
 
-  <div class="w-full max-w-[420px] relative z-10 flex flex-col items-center px-1">
-    
-    <!-- Floating Quick Share Actions Bar -->
-    <div class="w-full flex justify-end gap-2 mb-3">
-      <button 
-        onclick="toggleQR()" 
-        class="w-10 h-10 rounded-full flex items-center justify-center glass-btn text-[#F1F5F9]/80 hover:text-white"
-        title="Mostrar QR Code"
-      >
-        <i data-lucide="qr-code" class="w-4 h-4"></i>
+<!-- Fundo: gráficos → leão (filtro noite americana) → prédios hiper-realistas, em loop com crossfade -->
+<div class="bg" aria-hidden="true">
+  <img class="poster" src="assets/img-2.jpg" alt="" />
+  <video id="bg-a" class="on" src="assets/fundo-1.mp4" poster="assets/img-3.jpg" muted autoplay playsinline preload="auto"></video>
+  <video id="bg-b" src="assets/fundo-2.mp4" muted playsinline preload="auto"></video>
+  <video id="bg-c" src="assets/fundo-3.mp4" muted playsinline preload="auto"></video>
+  <div class="veil"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- Botões flutuantes -->
+  <div class="topbar">
+    <a class="float-btn" href="tel:+5571985499959" title="Ligar para Harnoel" aria-label="Ligar para Harnoel">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <button type="button" class="float-btn" id="qr-toggle" title="Mostrar QR Code do contato" aria-label="Mostrar QR Code do contato" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>
+    </button>
+  </div>
+
+  <!-- Painel QR (vCard) -->
+  <section id="qr-panel" class="qr-panel hidden" aria-label="QR Code do contato">
+    <h3>Salve meu contato</h3>
+    <p>Aponte a câmera do celular para o código e adicione Harnoel Lier à sua agenda.</p>
+    <div class="qr-frame"><img src="assets/img-4.png" alt="QR Code com o contato de Harnoel Lier (vCard)" /></div>
+    <div class="qr-actions">
+      <button type="button" class="glass-btn btn-wide" id="qr-download" style="min-height:46px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+        Baixar vCard
       </button>
-      
-      <!-- Native Share Button / Fallback Copy -->
-      <button 
-        onclick="shareProfile()" 
-        class="w-10 h-10 rounded-full flex items-center justify-center glass-btn text-[#F1F5F9]/80 hover:text-white relative"
-        title="Compartilhar"
-      >
-        <span class="copy-status-icon flex items-center justify-center">
-          <i data-lucide="share-2" class="w-4 h-4"></i>
-        </span>
-        
-        <span 
-          id="copied-toast"
-          class="absolute bottom-12 right-0 bg-[#0A2540] text-[10px] text-white px-3 py-1.5 rounded-lg whitespace-nowrap border border-[#3671C6]/40 shadow-xl opacity-0 scale-90 translate-y-2 transition-all duration-200 pointer-events-none"
-        >
-          Link copiado!
-        </span>
-      </button>
+      <button type="button" class="glass-btn btn-wide" id="qr-close" style="min-height:46px;flex:0 0 104px">Fechar</button>
     </div>
+  </section>
 
-    <!-- QR Code Panel -->
-    <div id="qr-panel" class="hidden w-full overflow-hidden bg-[#010c15]/95 border border-[#3671C6]/30 rounded-2xl p-6 mb-4 backdrop-blur-md flex flex-col items-center text-center shadow-2xl fade-in">
-      <h3 class="text-white font-serif text-base font-semibold mb-2">Compartilhe meu Cartão</h3>
-      <p class="text-[#F1F5F9]/70 text-xs px-2 mb-4">
-        Abra a câmera do celular para escanear e acessar o cartão.
-      </p>
-      
-      <div class="bg-white p-3 rounded-xl mb-4 shadow-lg border-2 border-[#3671C6]/20">
-        <img id="qr-img" src="" alt="QR Code" class="w-40 h-40" />
+  <!-- Cartão -->
+  <main class="glass-card">
+
+    <section class="profile">
+      <div class="avatar-wrap">
+        <div class="avatar">
+          <img class="photo" src="assets/img-5.jpg" alt="Harnoel Lier" />
+        </div>
+        <div class="badge" title="Sócio verificado">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
       </div>
 
-      <div class="flex gap-2 w-full">
-        <button onclick="shareProfile()" class="flex-1 glass-btn rounded-lg py-2.5 text-xs font-semibold text-[#F1F5F9]/90 hover:text-white flex items-center justify-center gap-1.5">
-          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Copiar URL</span>
-        </button>
-        <button onclick="toggleQR()" class="glass-btn rounded-lg px-4 py-2.5 text-xs text-[#F1F5F9]/60 hover:text-white">
-          Fechar
-        </button>
+      <h1>Harnoel Lier</h1>
+
+      <div class="role-row">
+        <span class="role">Sócio / Contabilidade</span>
+        <span class="role-sep">|</span>
+        <img class="brand-logo" src="assets/img-6.png" alt="TRACT Contabilidade" />
       </div>
-    </div>
 
-    <!-- MAIN GLASS CARD -->
-    <main class="w-full glass-card rounded-[2rem] p-6 md:p-8 flex flex-col items-center relative overflow-hidden shadow-2xl">
-      <div class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#3671C6]/50 to-transparent pointer-events-none"></div>
+      <p class="tagline">Transformando a complexidade burocrática e a <strong>Reforma Tributária</strong> em vantagem competitiva e sustentabilidade para a sua operação empresarial.</p>
+    </section>
 
-      <!-- HEADER PORTRAIT PROFILE -->
-      <section class="flex flex-col items-center text-center w-full mb-6">
-        <div class="relative mb-4 group">
-          <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-[#3671C6] via-sky-400 to-[#010c15] p-[2px] opacity-80 blur-[0.5px]"></div>
-          <div class="w-28 h-28 rounded-full p-[3px] bg-[#051320] relative z-10">
-            <img src="foto.png" alt="Harnoel Lier" class="w-full h-full object-cover rounded-full border border-white/5" onerror="this.src='https://ui-avatars.com/api/?name=Harnoel+Lier&background=0D8ABC&color=fff&size=200'" />
-          </div>
-          <div class="absolute bottom-1 right-1 w-8 h-8 bg-[#051320] rounded-full flex items-center justify-center border-2 border-[#3671C6]/40 z-20 shadow-lg" title="Sócio Verificado">
-            <i data-lucide="shield-check" class="w-4 h-4 text-[#3671C6] fill-[#3671C6]/10"></i>
-          </div>
-        </div>
+    <nav class="tabs" role="tablist" aria-label="Seções do cartão">
+      <button type="button" class="tab-btn active" id="tab-btn-geral" role="tab" aria-selected="true" data-tab="geral">Contato</button>
+      <button type="button" class="tab-btn" id="tab-btn-servicos" role="tab" aria-selected="false" data-tab="servicos">Serviços</button>
+      <button type="button" class="tab-btn" id="tab-btn-contato" role="tab" aria-selected="false" data-tab="contato">Conectar</button>
+    </nav>
 
-        <h1 class="text-3xl font-serif font-bold text-white tracking-wide">Harnoel Lier</h1>
-        
-        <div class="flex items-center gap-2 mt-1 mb-3.5">
-          <span class="text-[#F1F5F9]/85 text-[11px] font-semibold tracking-[0.1em] uppercase">SÓCIO / CONTABILIDADE</span>
-          <span class="text-white/20 text-xs">|</span>
-          <span class="inline-flex items-center select-none h-[19px]">
-            <img src="logo.png" alt="TRACT" class="h-full object-contain filter brightness-200" onerror="this.style.display='none'" />
-          </span>
-        </div>
+    <div class="panes">
 
-        <p class="text-[#F1F5F9]/90 text-[12px] md:text-[13px] font-light leading-relaxed max-w-[320px] px-1">
-          Transformando a complexidade burocrática e a <span class="font-semibold text-white">Reforma Tributária</span> em vantagem competitiva e sustentabilidade para a sua operação empresarial.
-        </p>
-      </section>
-
-      <!-- TABBED CONTROLS SWITCHER -->
-      <nav class="w-full grid grid-cols-3 gap-1 bg-[#051320]/60 p-1 rounded-xl mb-6 border border-white/5">
-        <button onclick="switchTab('geral')" id="tab-btn-geral" class="py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all bg-[#010c15] border border-[#3671C6]/30 text-white shadow-md cursor-pointer">
-          Contato
+      <!-- CONTATO -->
+      <div id="pane-geral" class="pane fade-in" role="tabpanel">
+        <button type="button" class="btn-primary" id="save-agenda-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="M16 19h6"/><path d="M19 16v6"/></svg>
+          <span>Salvar na Agenda</span>
         </button>
-        <button onclick="switchTab('servicos')" id="tab-btn-servicos" class="py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all text-[#F1F5F9]/50 hover:text-[#F1F5F9] hover:bg-white/[0.02] cursor-pointer">
-          Serviços
-        </button>
-        <button onclick="switchTab('contato')" id="tab-btn-contato" class="py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all text-[#F1F5F9]/50 hover:text-[#F1F5F9] hover:bg-white/[0.02] cursor-pointer">
-          Conectar
-        </button>
-      </nav>
 
-      <div class="w-full flex-1 min-h-[290px]">
-        
-        <!-- PANE: GERAL -->
-        <div id="pane-geral" class="flex flex-col w-full fade-in">
-          <button onclick="downloadVCard()" id="save-agenda-btn" class="w-full bg-gradient-to-r from-[#3671C6] to-[#2563EB] border border-[#3671C6]/30 text-white rounded-xl py-4 flex justify-center items-center gap-2.5 font-bold tracking-wider uppercase text-xs mb-5 cursor-pointer relative overflow-hidden transition-all">
-            <i data-lucide="user-plus" class="w-4 h-4"></i>
-            <span>Salvar na Agenda</span>
-          </button>
+        <div class="contact-grid">
+          <a class="glass-btn contact-tile" style="--accent:#25D366" href="https://wa.me/5571985499959?text=Ol%C3%A1%20Harnoel%2C%20acessei%20seu%20cart%C3%A3o%20digital%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span class="t-label">WhatsApp</span>
+            <span class="t-sub">71 98549-9959</span>
+          </a>
 
-          <div class="grid grid-cols-2 gap-3 mb-6">
-            <a href="https://wa.me/5571999853493?text=Ol%C3%A1%20Harnoel%2C%20acessei%20seu%20cart%C3%A3o%20digital%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-[#F1F5F9]/80 hover:text-white group relative overflow-hidden">
-              <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#25D366] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-              <i data-lucide="phone" class="w-5 h-5 mb-2 text-[#25D366] group-hover:scale-110 transition-transform"></i>
-              <span class="text-[11px] font-semibold">WhatsApp</span>
-            </a>
+          <a class="glass-btn contact-tile" style="--accent:#5b93e6" href="mailto:recepcao@tract.com.br">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            <span class="t-label">E-mail</span>
+            <span class="t-sub">recepcao@tract.com.br</span>
+          </a>
 
-            <!-- Alterado para recepcao@tract.com.br -->
-            <a href="mailto:recepcao@tract.com.br" class="glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-[#F1F5F9]/80 hover:text-white group relative overflow-hidden">
-              <span class="absolute inset-x-0 bottom-0 h-[3px] bg-[#3671C6] opacity-0 group-hover:opacity-100 transition-opacity"></span>
-              <i data-lucide="mail" class="w-5 h-5 mb-2 text-[#3671C6] group-hover:scale-110 transition-transform"></i>
-              <span class="text-[11px] font-semibold">E-mail</span>
-            </a>
+          <a class="glass-btn contact-tile" style="--accent:#38bdf8" href="https://www.tract.com.br" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <span class="t-label">Site Oficial</span>
+            <span class="t-sub">tract.com.br</span>
+          </a>
 
-            <a href="https://www.tract.com.br" target="_blank" rel="noopener noreferrer" class="glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-[#F1F5F9]/80 hover:text-white group relative overflow-hidden">
-              <span class="absolute inset-x-0 bottom-0 h-[3px] bg-sky-400 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-              <i data-lucide="globe" class="w-5 h-5 mb-2 text-sky-400 group-hover:scale-110 transition-transform"></i>
-              <span class="text-[11px] font-semibold">Site Oficial</span>
-            </a>
-
-            <a href="https://www.google.com/maps/place/Tract+Contabilidade/@-12.9819831,-38.4555691,17z/data=!3m1!4b1!4m6!3m5!1s0x7161b13ad82a84f:0x94123092f03ac35!8m2!3d-12.9819883!4d-38.4529942!16s%2Fg%2F11vl927q0j?entry=ttu&g_ep=EgoyMDI2MDcxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" class="glass-btn flex flex-col items-center justify-center p-4 rounded-xl text-[#F1F5F9]/80 hover:text-white group relative overflow-hidden">
-              <span class="absolute inset-x-0 bottom-0 h-[3px] bg-red-500 opacity-0 group-hover:opacity-100 transition-opacity"></span>
-              <i data-lucide="map-pin" class="w-5 h-5 mb-2 text-red-500 group-hover:scale-110 transition-transform"></i>
-              <span class="text-[11px] font-semibold text-center leading-tight">Escritório</span>
-            </a>
-          </div>
-
-          <a href="https://wa.me/5571985499959?text=Ol%C3%A1%20Harnoel%2C%20acessei%20seu%20cart%C3%A3o%20digital%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer" class="w-full bg-[#051320]/60 border border-white/5 text-[#F1F5F9]/80 hover:text-white hover:bg-[#051320]/90 hover:border-white/20 transition-all rounded-xl py-4 flex justify-center items-center gap-2.5 font-semibold tracking-wide text-xs cursor-pointer relative overflow-hidden">
-            <i data-lucide="phone" class="w-4 h-4 text-[#3671C6]"></i>
-             Falar com a Tract Contabilidade
+          <a class="glass-btn contact-tile" style="--accent:#f87171" href="https://www.google.com/maps/place/Tract+Contabilidade/@-12.9819831,-38.4555691,17z/data=!3m1!4b1!4m6!3m5!1s0x7161b13ad82a84f:0x94123092f03ac35!8m2!3d-12.9819883!4d-38.4529942!16s%2Fg%2F11vl927q0j?entry=ttu&g_ep=EgoyMDI2MDcxOS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>
+            <span class="t-label">Escritório</span>
+            <span class="t-sub">Ver no mapa</span>
           </a>
         </div>
 
-        <!-- PANE: SERVIÇOS -->
-        <div id="pane-servicos" class="hidden flex flex-col w-full space-y-2.5 fade-in">
-          <div class="flex items-center justify-between pb-2 mb-1 border-b border-white/5">
-            <h3 class="text-white font-serif text-sm font-semibold flex items-center gap-1.5">
-              <span class="inline-flex items-center select-none h-3.5">
-                <img src="logo.png" alt="TRACT" class="h-full object-contain filter brightness-200" onerror="this.style.display='none'" />
-              </span>
-              <span class="text-[10px] uppercase font-sans font-light tracking-[0.2em] text-[#F1F5F9]/80 ml-0.5">Soluções</span>
-            </h3>
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#3671C6]"></i>
-          </div>
+        <a class="glass-btn btn-wide" href="https://wa.me/5571999853493?text=Ol%C3%A1%2C%20acessei%20o%20cart%C3%A3o%20digital%20do%20Harnoel%20e%20gostaria%20de%20conversar%20com%20a%20Tract." target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Falar com a Tract Contabilidade
+        </a>
+      </div>
 
-          <!-- Reforma Tributária -->
-          <div id="service-item-reforma" class="rounded-xl border transition-all overflow-hidden bg-white/[0.02] border-white/5 hover:border-[#3671C6]/20 hover:bg-white/[0.04]">
-            <button onclick="toggleService('reforma')" class="w-full text-left p-3 flex items-center justify-between gap-3 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="service-icon-box w-8 h-8 rounded-lg flex items-center justify-center bg-[#051320] text-[#3671C6] border border-[#3671C6]/20">
-                  <i data-lucide="trending-up" class="w-4 h-4"></i>
-                </div>
-                <div class="leading-tight">
-                  <h4 class="text-[13px] font-semibold text-white">Transição da Reforma Tributária</h4>
-                  <p class="text-[10px] text-[#F1F5F9]/60 line-clamp-1">Navegação estratégica no novo modelo (IBS, CBS).</p>
-                </div>
-              </div>
-              <div>
-                <i data-lucide="chevron-down" id="service-icon-down-reforma" class="w-4 h-4 text-[#F1F5F9]/40"></i>
-                <i data-lucide="chevron-up" id="service-icon-up-reforma" class="w-4 h-4 text-[#3671C6] hidden"></i>
-              </div>
-            </button>
-            <div id="service-details-reforma" class="hidden px-3 pb-3 pt-1 border-t border-white/5 fade-in">
-              <p class="text-[11px] text-[#F1F5F9]/90 leading-relaxed font-light">
-                Diagnóstico de impacto de alíquotas cruzadas, reformulação de precificação e inteligência tributária dedicada a mitigar riscos e encontrar créditos na fase de transição legislativa.
-              </p>
-              <button onclick="selectServiceAndConnect('Transição da Reforma Tributária')" class="mt-2.5 text-[10px] font-bold text-[#3671C6] hover:text-blue-300 flex items-center gap-1 uppercase tracking-wider">
-                <span>Agendar sobre este tema</span> <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Serviço: Contabilidade (Substituiu Planejamento Tributário) -->
-          <div id="service-item-contabilidade" class="rounded-xl border transition-all overflow-hidden bg-white/[0.02] border-white/5 hover:border-[#3671C6]/20 hover:bg-white/[0.04]">
-            <button onclick="toggleService('contabilidade')" class="w-full text-left p-3 flex items-center justify-between gap-3 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="service-icon-box w-8 h-8 rounded-lg flex items-center justify-center bg-[#051320] text-[#3671C6] border border-[#3671C6]/20">
-                  <i data-lucide="calculator" class="w-4 h-4"></i>
-                </div>
-                <div class="leading-tight">
-                  <h4 class="text-[13px] font-semibold text-white">Contabilidade</h4>
-                  <p class="text-[10px] text-[#F1F5F9]/60 line-clamp-1">Gestão contábil, fiscal e folha de pagamento.</p>
-                </div>
-              </div>
-              <div>
-                <i data-lucide="chevron-down" id="service-icon-down-contabilidade" class="w-4 h-4 text-[#F1F5F9]/40"></i>
-                <i data-lucide="chevron-up" id="service-icon-up-contabilidade" class="w-4 h-4 text-[#3671C6] hidden"></i>
-              </div>
-            </button>
-            <div id="service-details-contabilidade" class="hidden px-3 pb-3 pt-1 border-t border-white/5 fade-in">
-              <p class="text-[11px] text-[#F1F5F9]/90 leading-relaxed font-light">
-                Escrituração contábil e fiscal completa, garantindo conformidade legal e fornecendo demonstrativos precisos para a tomada de decisão do seu negócio.
-              </p>
-              <button onclick="selectServiceAndConnect('Contabilidade')" class="mt-2.5 text-[10px] font-bold text-[#3671C6] hover:text-blue-300 flex items-center gap-1 uppercase tracking-wider">
-                <span>Agendar sobre este tema</span> <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Serviço: IRPF (Substituiu BPO Financeiro) -->
-          <div id="service-item-irpf" class="rounded-xl border transition-all overflow-hidden bg-white/[0.02] border-white/5 hover:border-[#3671C6]/20 hover:bg-white/[0.04]">
-            <button onclick="toggleService('irpf')" class="w-full text-left p-3 flex items-center justify-between gap-3 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="service-icon-box w-8 h-8 rounded-lg flex items-center justify-center bg-[#051320] text-[#3671C6] border border-[#3671C6]/20">
-                  <i data-lucide="file-text" class="w-4 h-4"></i>
-                </div>
-                <div class="leading-tight">
-                  <h4 class="text-[13px] font-semibold text-white">Imposto de Renda (IRPF)</h4>
-                  <p class="text-[10px] text-[#F1F5F9]/60 line-clamp-1">Declaração, ganho de capital e carnê-leão.</p>
-                </div>
-              </div>
-              <div>
-                <i data-lucide="chevron-down" id="service-icon-down-irpf" class="w-4 h-4 text-[#F1F5F9]/40"></i>
-                <i data-lucide="chevron-up" id="service-icon-up-irpf" class="w-4 h-4 text-[#3671C6] hidden"></i>
-              </div>
-            </button>
-            <div id="service-details-irpf" class="hidden px-3 pb-3 pt-1 border-t border-white/5 fade-in">
-              <p class="text-[11px] text-[#F1F5F9]/90 leading-relaxed font-light">
-                Elaboração e transmissão da declaração do IRPF, apuração de ganho de capital, assessoria em carnê-leão e regularização de pendências na malha fina.
-              </p>
-              <button onclick="selectServiceAndConnect('Imposto de Renda Pessoa Física')" class="mt-2.5 text-[10px] font-bold text-[#3671C6] hover:text-blue-300 flex items-center gap-1 uppercase tracking-wider">
-                <span>Agendar sobre este tema</span> <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Societário, Holdings & Ativos -->
-          <div id="service-item-legal" class="rounded-xl border transition-all overflow-hidden bg-white/[0.02] border-white/5 hover:border-[#3671C6]/20 hover:bg-white/[0.04]">
-            <button onclick="toggleService('legal')" class="w-full text-left p-3 flex items-center justify-between gap-3 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <div class="service-icon-box w-8 h-8 rounded-lg flex items-center justify-center bg-[#051320] text-[#3671C6] border border-[#3671C6]/20">
-                  <i data-lucide="briefcase" class="w-4 h-4"></i>
-                </div>
-                <div class="leading-tight">
-                  <h4 class="text-[13px] font-semibold text-white">Societário, Holdings & Ativos</h4>
-                  <p class="text-[10px] text-[#F1F5F9]/60 line-clamp-1">Estruturação empresarial e proteção familiar.</p>
-                </div>
-              </div>
-              <div>
-                <i data-lucide="chevron-down" id="service-icon-down-legal" class="w-4 h-4 text-[#F1F5F9]/40"></i>
-                <i data-lucide="chevron-up" id="service-icon-up-legal" class="w-4 h-4 text-[#3671C6] hidden"></i>
-              </div>
-            </button>
-            <div id="service-details-legal" class="hidden px-3 pb-3 pt-1 border-t border-white/5 fade-in">
-              <p class="text-[11px] text-[#F1F5F9]/90 leading-relaxed font-light">
-                Criação de holdings de participação ou imobiliárias familiares para proteção, governança avançada frente ao fisco, e simplificação de transições sucessórias com redução lícita de impostos.
-              </p>
-              <button onclick="selectServiceAndConnect('Societário, Holdings & Ativos')" class="mt-2.5 text-[10px] font-bold text-[#3671C6] hover:text-blue-300 flex items-center gap-1 uppercase tracking-wider">
-                <span>Agendar sobre este tema</span> <i data-lucide="arrow-right" class="w-2.5 h-2.5"></i>
-              </button>
-            </div>
-          </div>
-
+      <!-- SERVIÇOS -->
+      <div id="pane-servicos" class="pane hidden" role="tabpanel">
+        <div class="pane-head">
+          <h3><span class="brand-type">TRACT</span><span class="head-sub">Soluções</span></h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
         </div>
 
-        <!-- PANE: CONECTAR (FORMULÁRIO) -->
-        <div id="pane-contato" class="hidden flex flex-col w-full fade-in">
-          <div class="flex items-center justify-between pb-2 mb-3 border-b border-white/5">
-            <h3 class="text-white font-serif text-sm font-semibold">Solicitar Consultoria</h3>
-            <i data-lucide="calendar" class="w-3.5 h-3.5 text-[#3671C6]"></i>
+        <div class="service" id="service-item-reforma">
+          <button type="button" class="service-head" data-service="reforma" aria-expanded="false">
+            <span class="left">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></svg></span>
+              <span>
+                <h4>Transição da Reforma Tributária</h4>
+                <p>Navegação estratégica no novo modelo (IBS, CBS).</p>
+              </span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="service-body hidden" id="service-details-reforma">
+            <p>Diagnóstico de impacto de alíquotas cruzadas, reformulação de precificação e inteligência tributária dedicada a mitigar riscos e encontrar créditos na fase de transição legislativa.</p>
+            <button type="button" class="agendar" data-agendar="Transição da Reforma Tributária">
+              Agendar sobre este tema
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="service" id="service-item-contabilidade">
+          <button type="button" class="service-head" data-service="contabilidade" aria-expanded="false">
+            <span class="left">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8"/><path d="M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></span>
+              <span>
+                <h4>Contabilidade</h4>
+                <p>Gestão contábil, fiscal e folha de pagamento.</p>
+              </span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="service-body hidden" id="service-details-contabilidade">
+            <p>Escrituração contábil e fiscal completa, garantindo conformidade legal e fornecendo demonstrativos precisos para a tomada de decisão do seu negócio.</p>
+            <button type="button" class="agendar" data-agendar="Contabilidade">
+              Agendar sobre este tema
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="service" id="service-item-irpf">
+          <button type="button" class="service-head" data-service="irpf" aria-expanded="false">
+            <span class="left">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+              <span>
+                <h4>Imposto de Renda (IRPF)</h4>
+                <p>Declaração, ganho de capital e carnê-leão.</p>
+              </span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="service-body hidden" id="service-details-irpf">
+            <p>Elaboração e transmissão da declaração do IRPF, apuração de ganho de capital, assessoria em carnê-leão e regularização de pendências na malha fina.</p>
+            <button type="button" class="agendar" data-agendar="Imposto de Renda Pessoa Física">
+              Agendar sobre este tema
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="service" id="service-item-legal">
+          <button type="button" class="service-head" data-service="legal" aria-expanded="false">
+            <span class="left">
+              <span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect x="2" y="6" width="20" height="14" rx="2"/></svg></span>
+              <span>
+                <h4>Societário, Holdings &amp; Ativos</h4>
+                <p>Estruturação empresarial e proteção familiar.</p>
+              </span>
+            </span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="service-body hidden" id="service-details-legal">
+            <p>Criação de holdings de participação ou imobiliárias familiares para proteção, governança avançada frente ao fisco, e simplificação de transições sucessórias com redução lícita de impostos.</p>
+            <button type="button" class="agendar" data-agendar="Societário, Holdings &amp; Ativos">
+              Agendar sobre este tema
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONECTAR -->
+      <div id="pane-contato" class="pane hidden" role="tabpanel">
+        <div class="pane-head">
+          <h3>Solicitar Consultoria</h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>
+        </div>
+
+        <div id="form-success" class="form-success hidden">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <h4>Encaminhado!</h4>
+          <p>Sua solicitação foi processada e aberta no WhatsApp.</p>
+        </div>
+
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="form-name"><span>Seu Nome <span class="req">*</span></span><span class="error-msg hidden" id="err-name">Nome é obrigatório</span></label>
+            <input id="form-name" type="text" placeholder="Ex: Adriano Silva" autocomplete="name" />
           </div>
 
-          <div id="form-success-alert" class="hidden flex flex-col items-center text-center py-8 px-4 bg-[#1a3d24]/20 border border-[#25d366]/30 rounded-xl fade-in">
-            <i data-lucide="check-circle-2" class="w-12 h-12 text-[#25D366] mb-3 animate-bounce"></i>
-            <h4 class="text-white font-serif text-base font-bold mb-1">Encaminhado!</h4>
-            <p class="text-[#F1F5F9]/80 text-[11px] leading-relaxed">
-              Sua solicitação foi processada e aberta no WhatsApp.
-            </p>
+          <div class="field-row">
+            <div class="field">
+              <label for="form-company"><span>Empresa</span></label>
+              <input id="form-company" type="text" placeholder="Ex: TRACT Ltda" autocomplete="organization" />
+            </div>
+            <div class="field">
+              <label for="form-email"><span>E-mail <span class="req">*</span></span><span class="error-msg hidden" id="err-email">Inválido</span></label>
+              <input id="form-email" type="email" placeholder="Ex: contato@empresa.com" autocomplete="email" />
+            </div>
           </div>
 
-          <form id="lead-form" class="space-y-3" novalidate>
-            <div>
-              <label class="block text-[10px] font-semibold text-[#F1F5F9]/75 uppercase tracking-wider mb-1 flex justify-between">
-                <span>Seu Nome <span class="text-red-400">*</span></span>
-                <span class="text-red-400 hidden error-msg text-[9px]" id="err-name">Nome é obrigatório</span>
-              </label>
-              <input id="form-name" type="text" placeholder="Ex: Adriano Silva" class="w-full bg-[#051320] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#3671C6]/60 transition-colors" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <div>
-                <label class="block text-[10px] font-semibold text-[#F1F5F9]/75 uppercase tracking-wider mb-1">
-                  Empresa
-                </label>
-                <input id="form-company" type="text" placeholder="Ex: TRACT Ltda" class="w-full bg-[#051320] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#3671C6]/60 transition-colors" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-semibold text-[#F1F5F9]/75 uppercase tracking-wider mb-1 flex justify-between">
-                  <span>E-mail <span class="text-red-400">*</span></span>
-                  <span class="text-red-400 hidden error-msg text-[9px]" id="err-email">Inválido</span>
-                </label>
-                <input id="form-email" type="email" placeholder="Ex: contato@empresa.com" class="w-full bg-[#051320] border border-white/10 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-[#3671C6]/60 transition-colors" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-[10px] font-semibold text-[#F1F5F9]/75 uppercase tracking-wider mb-1">
-                Tema de Interesse
-              </label>
-              <!-- Opções atualizadas na mesma ordem dos serviços -->
-              <select id="service-select" class="w-full bg-[#051320] border border-white/10 rounded-lg px-3 py-2 text-xs text-[#F1F5F9]/80 focus:outline-none focus:border-[#3671C6]/60 transition-colors cursor-pointer">
+          <div class="field">
+            <label for="service-select"><span>Tema de Interesse</span></label>
+            <div class="select-wrap">
+              <select id="service-select">
                 <option value="Transição da Reforma Tributária">Transição da Reforma Tributária</option>
                 <option value="Contabilidade">Contabilidade</option>
                 <option value="Imposto de Renda Pessoa Física">Imposto de Renda (IRPF)</option>
-                <option value="Societário, Holdings & Ativos">Societário, Holdings & Ativos</option>
+                <option value="Societário, Holdings &amp; Ativos">Societário, Holdings &amp; Ativos</option>
                 <option value="Outros Assuntos">Outros Assuntos</option>
               </select>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
             </div>
+          </div>
 
-            <div>
-              <label class="block text-[10px] font-semibold text-[#F1F5F9]/75 uppercase tracking-wider mb-1">
-                Mensagem Adicional
-              </label>
-              <!-- Placeholder Dinâmico entra aqui -->
-              <textarea id="form-message" rows="2" placeholder="Gostaria de entender como a Tract pode ajudar na rotina contábil da minha empresa..." class="w-full bg-[#051320] border border-white/10 rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#3671C6]/60 transition-colors resize-none"></textarea>
-            </div>
+          <div class="field">
+            <label for="form-message"><span>Mensagem Adicional</span></label>
+            <textarea id="form-message" rows="3" placeholder="Preciso de um diagnóstico detalhado sobre os impactos que as novas alíquotas terão no meu negócio..."></textarea>
+          </div>
 
-            <button type="submit" class="w-full primary-btn rounded-xl py-3 font-bold text-xs uppercase tracking-wider text-white hover:brightness-110 flex justify-center items-center gap-1.5 cursor-pointer">
-              <span>Enviar via WhatsApp</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </button>
-          </form>
-        </div>
+          <button type="submit" class="btn-primary">
+            <span>Enviar via WhatsApp</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="card-footer">
+      <div class="social-row">
+        <a class="social linkedin" href="https://br.linkedin.com/in/harnoel-lier-29556525" target="_blank" rel="noopener noreferrer" title="LinkedIn Harnoel Lier" aria-label="LinkedIn Harnoel Lier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a class="social instagram" href="https://www.instagram.com/harnoellier/" target="_blank" rel="noopener noreferrer" title="Instagram Harnoel Lier" aria-label="Instagram Harnoel Lier">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a class="social youtube" href="https://www.youtube.com/@TractContabilidadeBa" target="_blank" rel="noopener noreferrer" title="YouTube TRACT Contabilidade" aria-label="YouTube TRACT Contabilidade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><path d="m10 15 5-3-5-3v6z"/></svg>
+        </a>
       </div>
 
-      <!-- FOOTER MEDIA GRID -->
-      <footer class="w-full flex flex-col items-center border-t border-white/10 pt-5 mt-6">
-        <div class="flex gap-4 mb-4">
-          <!-- LinkedIn (SVG Puro garantindo que sempre carregue) -->
-          <a href="https://br.linkedin.com/in/harnoel-lier-29556525" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-[#F1F5F9]/80 hover:bg-[#0A66C2] hover:text-white hover:scale-110 transition-all duration-200" title="LinkedIn Harnoel Lier">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
-          </a>
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/img-7.png" alt="TRACT" />
+        <span class="brand-sub">Contabilidade</span>
+      </div>
+      <p class="copyright">© 2026 Tract Contabilidade</p>
+    </footer>
+  </main>
+</div>
 
-          <!-- Instagram (SVG Puro) -->
-          <a href="https://www.instagram.com/harnoellier/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-[#F1F5F9]/80 hover:bg-pink-600 hover:text-white hover:scale-110 transition-all duration-200" title="Instagram Harnoel Lier">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-          </a>
+<script>
+(function(){
+  "use strict";
 
-          <!-- YouTube (Retornado com SVG Puro) -->
-          <a href="https://www.youtube.com/@TractContabilidadeBa" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-full bg-white/5 flex items-center justify-center text-[#F1F5F9]/80 hover:bg-red-600 hover:text-white hover:scale-110 transition-all duration-200" title="YouTube TRACT Contabilidade">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17z"/><path d="m10 15 5-3-5-3v6z"/></svg>
-          </a>
-        </div>
+  /* ---------- Fundo em vídeo: crossfade infinito gráficos → leão → prédios ---------- */
+  var vids = [document.getElementById('bg-a'), document.getElementById('bg-b'), document.getElementById('bg-c')];
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var FADE = 1.6;               /* segundos de crossfade */
+  var current = 0, fading = false;
 
-        <div class="flex flex-col items-center gap-1.5 mb-2.5 opacity-90">
-          <span class="inline-flex items-center select-none h-[34px]">
-            <img src="logo.png" alt="TRACT" class="h-full object-contain filter brightness-200" onerror="this.style.display='none'" />
-          </span>
-          <span class="font-sans font-light text-[8px] text-white uppercase tracking-[0.25em]">Contabilidade</span>
-        </div>
+  function tryPlay(v){
+    var p = v.play();
+    if (p && p.catch) p.catch(function(){});
+  }
+  function crossfade(){
+    if (fading) return;
+    fading = true;
+    var from = vids[current];
+    var next = (current + 1) % vids.length;
+    var to = vids[next];
+    try { to.currentTime = 0; } catch(e){}
+    tryPlay(to);
+    to.classList.add('on');
+    from.classList.remove('on');
+    current = next;
+    setTimeout(function(){
+      from.pause();
+      fading = false;
+    }, (FADE + 0.15) * 1000);
+  }
+  vids.forEach(function(v){
+    v.addEventListener('timeupdate', function(){
+      if (v !== vids[current] || fading) return;
+      if (v.duration && v.duration - v.currentTime <= FADE) crossfade();
+    });
+    v.addEventListener('ended', function(){
+      if (v === vids[current] && !fading) crossfade();
+    });
+  });
+  if (reduced) {
+    vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); v.classList.remove('on'); });
+  } else {
+    tryPlay(vids[0]);
+    /* Se o autoplay for bloqueado, o poster fica de fundo e o vídeo entra no primeiro toque */
+    document.addEventListener('pointerdown', function once(){
+      if (vids[current].paused) tryPlay(vids[current]);
+      document.removeEventListener('pointerdown', once);
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { vids.forEach(function(v){ v.pause(); }); }
+      else { tryPlay(vids[current]); }
+    });
+  }
 
-        <p class="text-[9px] text-[#F1F5F9]/30 tracking-widest uppercase flex items-center gap-1 justify-center">
-          © 2026 Tract Contabilidade
-        </p>
-      </footer>
-    </main>
-  </div>
-
-  <script>
-    // Inicializar ícones da biblioteca Lucide
-    lucide.createIcons();
-
-    // 1. URL Resolution
-    let targetUrl = window.location.href;
-    if (!targetUrl || targetUrl.includes('about:blank')) {
-      targetUrl = 'https://www.tract.com.br';
-    }
-
-    // 2. Tab Engine
-    const tabsList = ['geral', 'servicos', 'contato'];
-    function switchTab(tabId) {
-      tabsList.forEach(t => {
-        const pane = document.getElementById(`pane-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (t === tabId) {
-          pane.classList.remove('hidden');
-          btn.className = 'py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all bg-[#010c15] border border-[#3671C6]/30 text-white shadow-md cursor-pointer';
-        } else {
-          pane.classList.add('hidden');
-          btn.className = 'py-2 text-[11px] font-bold uppercase tracking-wider rounded-lg transition-all text-[#F1F5F9]/50 hover:text-[#F1F5F9] hover:bg-white/[0.02] cursor-pointer';
-        }
-      });
-    }
-
-    // 3. QR Toggler
-    function toggleQR() {
-      const qrPanel = document.getElementById('qr-panel');
-      if (qrPanel.classList.contains('hidden')) {
-        qrPanel.classList.remove('hidden');
-        document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(targetUrl)}&color=051320`;
+  /* ---------- Abas ---------- */
+  var tabs = ['geral','servicos','contato'];
+  function switchTab(tabId){
+    tabs.forEach(function(t){
+      var pane = document.getElementById('pane-' + t);
+      var btn = document.getElementById('tab-btn-' + t);
+      if (t === tabId) {
+        pane.classList.remove('hidden');
+        pane.classList.remove('fade-in'); void pane.offsetWidth; pane.classList.add('fade-in');
+        btn.classList.add('active'); btn.setAttribute('aria-selected','true');
       } else {
-        qrPanel.classList.add('hidden');
+        pane.classList.add('hidden');
+        btn.classList.remove('active'); btn.setAttribute('aria-selected','false');
       }
+    });
+  }
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ switchTab(btn.getAttribute('data-tab')); });
+  });
+
+  /* ---------- QR do contato ---------- */
+  var qrPanel = document.getElementById('qr-panel');
+  var qrToggle = document.getElementById('qr-toggle');
+  function setQR(open){
+    qrPanel.classList.toggle('hidden', !open);
+    qrToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) { qrPanel.classList.remove('fade-in'); void qrPanel.offsetWidth; qrPanel.classList.add('fade-in'); }
+  }
+  qrToggle.addEventListener('click', function(){ setQR(qrPanel.classList.contains('hidden')); });
+  document.getElementById('qr-close').addEventListener('click', function(){ setQR(false); });
+
+  /* ---------- vCard ---------- */
+  var vCardText = [
+    'BEGIN:VCARD',
+    'VERSION:3.0',
+    'FN;CHARSET=UTF-8:Harnoel Lier',
+    'N;CHARSET=UTF-8:Lier;Harnoel;;;',
+    'ORG;CHARSET=UTF-8:TRACT Contabilidade',
+    'TITLE;CHARSET=UTF-8:Sócio-Diretor',
+    'TEL;TYPE=CELL,VOICE:+5571985499959',
+    'TEL;TYPE=WORK,VOICE:+5571999853493',
+    'EMAIL;TYPE=PREF,INTERNET:recepcao@tract.com.br',
+    'URL:https://www.tract.com.br',
+    'NOTE;CHARSET=UTF-8:Especialista em Transição da Reforma Tributária, Contabilidade e Planejamento Societário.',
+    'END:VCARD'
+  ].join('\r\n');
+
+  function downloadVCard(){
+    var blob = new Blob([vCardText], { type:'text/vcard;charset=utf-8;' });
+    var url = window.URL.createObjectURL(blob);
+    var link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', 'Harnoel_Lier_TRACT.vcf');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setTimeout(function(){ window.URL.revokeObjectURL(url); }, 800);
+  }
+  document.getElementById('qr-download').addEventListener('click', downloadVCard);
+
+  var saveBtn = document.getElementById('save-agenda-btn');
+  var saveBusy = false;
+  var saveOriginal = saveBtn.innerHTML;
+  saveBtn.addEventListener('click', function(){
+    if (saveBusy) return;
+    downloadVCard();
+    saveBusy = true;
+    saveBtn.classList.add('saved');
+    saveBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/><path d="m9 10 2 2 4-4"/></svg><span>Contato Salvo!</span>';
+    setTimeout(function(){
+      saveBtn.classList.remove('saved');
+      saveBtn.innerHTML = saveOriginal;
+      saveBusy = false;
+    }, 3000);
+  });
+
+  /* ---------- Acordeão de serviços ---------- */
+  var services = ['reforma','contabilidade','irpf','legal'];
+  function toggleService(id){
+    var wasOpen = !document.getElementById('service-details-' + id).classList.contains('hidden');
+    services.forEach(function(s){
+      document.getElementById('service-details-' + s).classList.add('hidden');
+      document.getElementById('service-item-' + s).classList.remove('open');
+      document.querySelector('[data-service="' + s + '"]').setAttribute('aria-expanded','false');
+    });
+    if (!wasOpen) {
+      var details = document.getElementById('service-details-' + id);
+      details.classList.remove('hidden');
+      details.classList.remove('fade-in'); void details.offsetWidth; details.classList.add('fade-in');
+      document.getElementById('service-item-' + id).classList.add('open');
+      document.querySelector('[data-service="' + id + '"]').setAttribute('aria-expanded','true');
     }
+  }
+  document.querySelectorAll('.service-head').forEach(function(head){
+    head.addEventListener('click', function(){ toggleService(head.getAttribute('data-service')); });
+  });
 
-    // 4. Web Share API & Copy Fallback
-    let copiedProgress = false;
-    
-    function copyLinkFallback() {
-      if (copiedProgress) return;
-      navigator.clipboard.writeText(targetUrl);
-      
-      const toast = document.getElementById('copied-toast');
-      toast.classList.remove('opacity-0', 'scale-90', 'translate-y-2');
-      toast.classList.add('opacity-100', 'scale-100', 'translate-y-0');
-      
-      const iconStatus = document.querySelector('.copy-status-icon');
-      iconStatus.innerHTML = '<i data-lucide="check" class="text-[#25D366] w-4 h-4"></i>';
-      lucide.createIcons();
-      copiedProgress = true;
+  /* ---------- Agendar sobre este tema → formulário ---------- */
+  var select = document.getElementById('service-select');
+  var message = document.getElementById('form-message');
+  var placeholders = {
+    'Contabilidade': 'Gostaria de entender como a Tract pode ajudar na rotina contábil e fiscal da minha empresa...',
+    'Transição da Reforma Tributária': 'Preciso de um diagnóstico detalhado sobre os impactos que as novas alíquotas terão no meu negócio...',
+    'Imposto de Renda Pessoa Física': 'Gostaria de assessoria para minha declaração de IRPF, ganho de capital ou regularização...',
+    'Societário, Holdings & Ativos': 'Gostaria de agendar uma consultoria para estruturar uma Holding e planejar sucessão...',
+    'Outros Assuntos': 'Gostaria de agendar uma reunião comercial para entender mais sobre os serviços da Tract...'
+  };
+  function syncPlaceholder(){
+    message.placeholder = placeholders[select.value] || placeholders['Outros Assuntos'];
+  }
+  select.addEventListener('change', syncPlaceholder);
 
-      setTimeout(() => {
-        toast.classList.remove('opacity-100', 'scale-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'scale-90', 'translate-y-2');
-        iconStatus.innerHTML = '<i data-lucide="share-2" class="w-4 h-4"></i>';
-        lucide.createIcons();
-        copiedProgress = false;
-      }, 2500);
-    }
-
-    async function shareProfile() {
-      if (navigator.share) {
-        try {
-          await navigator.share({
-            title: 'Harnoel Lier - TRACT Contabilidade',
-            text: 'Acesse meu cartão digital e conecte-se comigo.',
-            url: targetUrl
-          });
-        } catch (err) {
-          console.log('Compartilhamento nativo não foi concluído.', err);
-          copyLinkFallback();
-        }
-      } else {
-        copyLinkFallback();
-      }
-    }
-
-    // 5. Accordion (Atualizado para Contabilidade e IRPF)
-    function toggleService(serviceId) {
-      const item = document.getElementById(`service-item-${serviceId}`);
-      const details = document.getElementById(`service-details-${serviceId}`);
-      const iconUp = document.getElementById(`service-icon-up-${serviceId}`);
-      const iconDown = document.getElementById(`service-icon-down-${serviceId}`);
-      
-      const isCurrentlyExpanded = !details.classList.contains('hidden');
-      
-      const allServices = ['reforma', 'contabilidade', 'irpf', 'legal'];
-      allServices.forEach(s => {
-        document.getElementById(`service-details-${s}`).classList.add('hidden');
-        document.getElementById(`service-item-${s}`).className = 'rounded-xl border transition-all overflow-hidden bg-white/[0.02] border-white/5 hover:border-[#3671C6]/20 hover:bg-white/[0.04]';
-        document.getElementById(`service-icon-up-${s}`).classList.add('hidden');
-        document.getElementById(`service-icon-down-${s}`).classList.remove('hidden');
-      });
-
-      if (!isCurrentlyExpanded) {
-        details.classList.remove('hidden');
-        item.className = 'rounded-xl border transition-all overflow-hidden bg-[#0a2540]/60 border-[#3671C6]/40 shadow-md';
-        iconUp.classList.remove('hidden');
-        iconDown.classList.add('hidden');
-      }
-    }
-
-    // 6. Theme Forwarder
-    function selectServiceAndConnect(serviceTitle) {
-      const selectObj = document.getElementById('service-select');
-      selectObj.value = serviceTitle;
-      selectObj.dispatchEvent(new Event('change')); // Trigger placeholder change
+  document.querySelectorAll('[data-agendar]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      select.value = btn.getAttribute('data-agendar');
+      syncPlaceholder();
       switchTab('contato');
-      setTimeout(() => { selectObj.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
-    }
-
-    // 7. Dynamic Placeholders (Dicionário Atualizado)
-    const placeholders = {
-      "Contabilidade": "Gostaria de entender como a Tract pode ajudar na rotina contábil e fiscal da minha empresa...",
-      "Transição da Reforma Tributária": "Preciso de um diagnóstico detalhado sobre os impactos que as novas alíquotas terão no meu negócio...",
-      "Imposto de Renda Pessoa Física": "Gostaria de assessoria para minha declaração de IRPF, ganho de capital ou regularização...",
-      "Societário, Holdings & Ativos": "Gostaria de agendar uma consultoria para estruturar uma Holding e planejar sucessão...",
-      "Outros Assuntos": "Gostaria de agendar uma reunião comercial para entender mais sobre os serviços da Tract..."
-    };
-
-    document.getElementById('service-select').addEventListener('change', function(e) {
-      document.getElementById('form-message').placeholder = placeholders[e.target.value] || placeholders["Outros Assuntos"];
+      setTimeout(function(){
+        select.scrollIntoView({ behavior:'smooth', block:'center' });
+      }, 160);
     });
+  });
 
-    // 8. vCard Download (Atualizado com email recepcao@)
-    let vCardRunning = false;
-    function downloadVCard() {
-      if (vCardRunning) return;
-      
-      const vCardText = [
-        'BEGIN:VCARD',
-        'VERSION:3.0',
-        'FN;CHARSET=UTF-8:Harnoel Lier',
-        'N;CHARSET=UTF-8:Lier;Harnoel;;;',
-        'ORG;CHARSET=UTF-8:TRACT Contabilidade',
-        'TITLE;CHARSET=UTF-8:Sócio-Diretor',
-        'TEL;TYPE=CELL,VOICE:+5571999853493',
-        'TEL;TYPE=WORK,VOICE:+5571985499959',
-        'EMAIL;TYPE=PREF,INTERNET:recepcao@tract.com.br',
-        'URL:https://www.tract.com.br',
-        'URL;type=WORK:https://www.google.com/maps/place/Tract+Contabilidade/@-12.9819831,-38.4555691,17z/data=!3m1!4b1!4m6!3m5!1s0x7161b13ad82a84f:0x94123092f03ac35!8m2!3d-12.9819883!4d-38.4529942!16s%2Fg%2F11vl927q0j?entry=ttu&g_ep=EgoyMDI2MDcxOS4wIKXMDSoASAFQAw%3D%3D',
-        'NOTE;CHARSET=UTF-8:Especialista em Transição da Reforma Tributária, Contabilidade e Planejamento Societário.',
-        'REV:' + new Date().toISOString().replace(/[-:]/g, ''),
-        'END:VCARD'
-      ].join('\n');
+  /* ---------- Formulário → WhatsApp ---------- */
+  var form = document.getElementById('lead-form');
+  var nameInput = document.getElementById('form-name');
+  var emailInput = document.getElementById('form-email');
+  var errName = document.getElementById('err-name');
+  var errEmail = document.getElementById('err-email');
 
-      const blob = new Blob([vCardText], { type: 'text/vcard;charset=utf-8;' });
-      const url = window.URL.createObjectURL(blob);
-      
-      const link = document.createElement('a');
-      link.href = url;
-      link.setAttribute('download', 'Harnoel_Lier_TRACT.vcf');
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      window.URL.revokeObjectURL(url);
-      
-      const saveBtn = document.getElementById('save-agenda-btn');
-      vCardRunning = true;
-      saveBtn.className = 'w-full bg-[#1a3d24] border border-[#25d366]/40 text-[#25d366] rounded-xl py-4 flex justify-center items-center gap-2.5 font-bold tracking-wider uppercase text-xs mb-5 cursor-pointer relative overflow-hidden transition-all';
-      saveBtn.innerHTML = '<i data-lucide="bookmark-check" class="w-4 h-4 animate-bounce"></i> <span>Contato Salvo!</span>';
-      lucide.createIcons();
-      
-      setTimeout(() => {
-        saveBtn.className = 'w-full bg-gradient-to-r from-[#3671C6] to-[#2563EB] border border-[#3671C6]/30 text-white rounded-xl py-4 flex justify-center items-center gap-2.5 font-bold tracking-wider uppercase text-xs mb-5 cursor-pointer relative overflow-hidden hover:opacity-95 active:scale-[0.98] transition-all';
-        saveBtn.innerHTML = '<i data-lucide="user-plus" class="w-4 h-4"></i> <span>Salvar na Agenda</span>';
-        lucide.createIcons();
-        vCardRunning = false;
-      }, 3000);
-    }
+  function clearError(input, err){
+    input.classList.remove('input-error','shake');
+    err.classList.add('hidden');
+  }
+  function showError(input, err){
+    input.classList.add('input-error');
+    err.classList.remove('hidden');
+    input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+  }
+  nameInput.addEventListener('input', function(){ clearError(nameInput, errName); });
+  emailInput.addEventListener('input', function(){ clearError(emailInput, errEmail); });
 
-    // 9. Intelligent Form & Validation
-    const leadForm = document.getElementById('lead-form');
-    
-    function validateEmail(email) {
-      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return re.test(email);
-    }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    if (!nameInput.value.trim()) { showError(nameInput, errName); valid = false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim())) { showError(emailInput, errEmail); valid = false; }
+    if (!valid) return;
 
-    function resetValidation(inputEl, errEl) {
-      inputEl.classList.remove('input-error', 'shake');
-      errEl.classList.add('hidden');
-    }
+    var company = document.getElementById('form-company').value.trim() || 'Não especificada';
+    var text = 'Olá Harnoel, acessei seu cartão digital e gostaria de solicitar uma consulta.\n\n' +
+      '*Dados de contato:*\n' +
+      '• *Nome:* ' + nameInput.value.trim() + '\n' +
+      '• *Empresa:* ' + company + '\n' +
+      '• *E-mail:* ' + emailInput.value.trim() + '\n' +
+      '• *Interesse em:* ' + select.value + '\n\n' +
+      '*Mensagem:* ' + (message.value.trim() || 'Gostaria de agendar uma reunião comercial.');
 
-    function failValidation(inputEl, errEl) {
-      inputEl.classList.add('input-error');
-      errEl.classList.remove('hidden');
-      
-      // Remove e readiciona a classe shake para forçar a animação reiniciar
-      inputEl.classList.remove('shake');
-      void inputEl.offsetWidth; // Trigger reflow
-      inputEl.classList.add('shake');
-    }
+    window.open('https://wa.me/5571985499959?text=' + encodeURIComponent(text), '_blank');
 
-    // Limpar validação ao digitar
-    document.getElementById('form-name').addEventListener('input', (e) => resetValidation(e.target, document.getElementById('err-name')));
-    document.getElementById('form-email').addEventListener('input', (e) => resetValidation(e.target, document.getElementById('err-email')));
-
-    leadForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      const nameInput = document.getElementById('form-name');
-      const emailInput = document.getElementById('form-email');
-      
-      let isValid = true;
-
-      // Validate Name
-      if (!nameInput.value.trim()) {
-        failValidation(nameInput, document.getElementById('err-name'));
-        isValid = false;
-      }
-
-      // Validate Email
-      if (!emailInput.value.trim() || !validateEmail(emailInput.value)) {
-        failValidation(emailInput, document.getElementById('err-email'));
-        isValid = false;
-      }
-
-      if (!isValid) return; // Trava o envio se houver erro
-      
-      // Monta dados aprovados
-      const name = nameInput.value.trim();
-      const company = document.getElementById('form-company').value.trim() || 'Não especificada';
-      const email = emailInput.value.trim();
-      const service = document.getElementById('service-select').value;
-      const message = document.getElementById('form-message').value.trim() || 'Gostaria de agendar uma reunião comercial.';
-
-      const baseMessageText = `Olá Harnoel, acessei seu cartão digital e gostaria de solicitar uma consulta.\n\n*Dados de contato:*\n• *Nome:* ${name}\n• *Empresa:* ${company}\n• *E-mail:* ${email}\n• *Interesse em:* ${service}\n\n*Mensagem:* ${message}`;
-      
-      const targetWhatsappUrl = `https://wa.me/5571985499959?text=${encodeURIComponent(baseMessageText)}`;
-      window.open(targetWhatsappUrl, '_blank');
-      
-      // Sucesso UI
-      leadForm.classList.add('hidden');
-      const successAlert = document.getElementById('form-success-alert');
-      successAlert.classList.remove('hidden');
-      
-      setTimeout(() => {
-        successAlert.classList.add('hidden');
-        leadForm.classList.remove('hidden');
-        leadForm.reset();
-      }, 4000);
-    });
-  </script>
+    form.classList.add('hidden');
+    var success = document.getElementById('form-success');
+    success.classList.remove('hidden');
+    success.classList.remove('fade-in'); void success.offsetWidth; success.classList.add('fade-in');
+    setTimeout(function(){
+      success.classList.add('hidden');
+      form.classList.remove('hidden');
+      form.reset();
+      syncPlaceholder();
+    }, 4500);
+  });
+})();
+</script>
 </body>
 </html>
